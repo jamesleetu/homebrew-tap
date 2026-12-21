@@ -1,0 +1,26 @@
+cask "agent-village" do
+  version "0.1.0"
+  sha256 "63b3441467ecbe81ac6aa06f0d8b125e3b865e524b1b2caf16e35aef5793a726"
+
+  url "https://github.com/jamesleetu/agent-village/releases/download/v#{version}/AgentVillage-#{version}.dmg"
+  name "AgentVillage"
+  name "에이전트 마을"
+  desc "Pixel village above the Dock that shows your AI coding agents at work"
+  homepage "https://github.com/jamesleetu/agent-village"
+
+  depends_on macos: ">= :ventura"
+
+  app "AgentVillage.app"
+
+  # 지우기 전에 ~/.claude/settings.json 에서 마을 훅만 뺀다
+  uninstall_preflight do
+    system_command "#{appdir}/AgentVillage.app/Contents/MacOS/AgentVillage",
+                   args:         ["--uninstall-hooks"],
+                   must_succeed: false
+  end
+
+  zap trash: [
+    "~/Library/Application Support/AgentVillage",
+    "~/Library/Preferences/com.jamesleetu.agentvillage.plist",
+  ]
+end

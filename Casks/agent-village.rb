@@ -12,11 +12,14 @@ cask "agent-village" do
 
   app "AgentVillage.app"
 
-  # 지우기 전에 ~/.claude/settings.json 에서 마을 훅만 뺀다
-  uninstall_preflight do
-    system_command "#{appdir}/AgentVillage.app/Contents/MacOS/AgentVillage",
-                   args:         ["--uninstall-hooks"],
-                   must_succeed: false
+  # 지우기 전에 ~/.claude/settings.json, ~/.codex/hooks.json 에서 마을 훅만 뺀다
+  uninstall_preflight_steps do
+    run "AgentVillage.app/Contents/MacOS/AgentVillage",
+        base:           :appdir,
+        args:           ["--uninstall-hooks"],
+        must_succeed:   false,
+        writable_paths: [".claude", ".codex"],
+        writable_base:  :home
   end
 
   zap trash: [

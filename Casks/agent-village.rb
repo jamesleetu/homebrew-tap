@@ -1,6 +1,6 @@
 cask "agent-village" do
-  version "0.1.3"
-  sha256 "837c0ef38381855e98074fbd9b8a3fc69aefd50b6487fe58247eae4f1184b607"
+  version "0.1.4"
+  sha256 "7cfeb2131b098c36b29667b01d112754bb58cb2004c16730f77c97b40dadae10"
 
   url "https://github.com/jamesleetu/agent-village/releases/download/v#{version}/AgentVillage-#{version}.dmg"
   name "AgentVillage"

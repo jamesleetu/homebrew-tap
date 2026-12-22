@@ -1,6 +1,6 @@
 cask "agent-village" do
-  version "0.1.0"
-  sha256 "63b3441467ecbe81ac6aa06f0d8b125e3b865e524b1b2caf16e35aef5793a726"
+  version "0.1.1"
+  sha256 "532819051c80b5ef754be4332639f5a819eec4c452a33bf5441b79d51bdf8dae"
 
   url "https://github.com/jamesleetu/agent-village/releases/download/v#{version}/AgentVillage-#{version}.dmg"
   name "AgentVillage"
@@ -8,6 +8,7 @@ cask "agent-village" do
   desc "Pixel village above the Dock that shows your AI coding agents at work"
   homepage "https://github.com/jamesleetu/agent-village"
 
+  auto_updates true
   depends_on macos: :ventura
 
   app "AgentVillage.app"
